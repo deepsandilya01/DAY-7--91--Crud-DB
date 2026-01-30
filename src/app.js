@@ -18,7 +18,18 @@ app.post("/notes", async (req, res) => {
 
   res.status(201).json({
     message: "Note created successfully",
-    note
+    note,
+  });
+});
+
+// GET / notes
+// Fetch all the notes Data
+app.get("/notes", async (req, res) => {
+  const notes = await noteModel.find();
+
+  res.status(200).json({
+    message: "Note Fetched successfully",
+    notes,
   });
 });
 
